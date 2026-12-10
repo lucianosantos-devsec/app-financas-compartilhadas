@@ -82,8 +82,8 @@ O app não tem saldo nem recebe pagamentos. Por quê: sem custódia, não há di
 **10. Autorização por grupo em cada rota.**
 Toda rota exige login, e as rotas de grupo conferem se a pessoa é membro e qual é o papel dela antes de responder. Por quê: estar logado não dá direito de ver os dados dos outros.
 
-**11. Sem cookie de sessão, CORS fechado.**
-A API usa token no cabeçalho `Authorization`, não cookie. O CORS só libera o servidor de desenvolvimento local. Por quê: sem cookie, não existe ataque CSRF, e outros sites não conseguem chamar a API pelo navegador de ninguém.
+**11. Sessão protegida contra uso por outros sites.**
+A API só aceita chamadas das origens autorizadas e exige o token de login em cada requisição. Por quê: um site malicioso aberto no mesmo navegador não consegue agir em nome de quem está logado.
 
 **12. Contêiner sem root e dinheiro sem ponto flutuante.**
 O processo roda como usuário comum dentro do contêiner. Valores são tratados em centavos inteiros ou `Decimal`. Por quê: uma falha na aplicação não vira controle do contêiner, e R$ 0,10 + R$ 0,20 dá sempre R$ 0,30.
