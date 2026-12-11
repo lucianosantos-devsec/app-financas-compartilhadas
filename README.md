@@ -67,8 +67,8 @@ Senhas são guardadas só como hash bcrypt, com tamanho mínimo. Por quê: o bcr
 **5. Trocar a senha derruba as sessões antigas.**
 Cada token guarda a hora em que foi emitido. Se a senha mudou depois disso, o token é recusado. Por quê: a sessão no celular dura 30 dias (com biometria ao abrir). Quem troca a senha porque desconfia de algo precisa expulsar quem estiver logado.
 
-**6. Token guardado no cofre do sistema, no celular.**
-No celular, o token fica no armazenamento seguro do sistema (Keystore/Keychain). Por quê: outros apps e backups comuns não leem esse armazenamento. No navegador não existe um cofre equivalente, então a versão web guarda o token no `localStorage`. Isso torna a versão web dependente de não haver XSS (um script injetado poderia ler o token); a interface é feita em React, que escapa por padrão todo texto exibido.
+**6. Proteção da sessão no navegador.**
+No celular, o token de login fica no cofre do sistema (Keystore/Keychain) e a sessão dura 30 dias. No navegador não existe cofre equivalente, e o token fica no `localStorage`; por isso a versão web tem duas camadas a mais contra XSS. A sessão dura 12 horas: o app web se identifica no login e o servidor emite um token mais curto (falsificar esse pedido só encurtaria a própria sessão). E a página sai com uma Content-Security-Policy restrita: scripts só do próprio domínio, sem script inline e sem eval, conexões só com a própria API, e o app não pode ser embutido em outro site. Quando a sessão vence, o app apaga o token salvo e volta para a tela de login. Por quê: se algum dia entrar um script malicioso, ele tem menos como rodar e menos tempo de sessão para roubar.
 
 **7. Recuperação de senha que não entrega informação.**
 O código de 6 dígitos é gerado com fonte criptográfica e guardado só como HMAC. Vale 15 minutos, aceita poucas tentativas e tem intervalo mínimo entre envios. A resposta é a mesma exista ou não a conta, e a comparação leva o mesmo tempo para código certo ou errado. Por quê: impede descobrir quem usa o app pelo e-mail, chutar o código por força bruta e medir o tempo de resposta para adivinhá-lo.
