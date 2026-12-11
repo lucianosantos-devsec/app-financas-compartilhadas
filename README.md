@@ -89,7 +89,7 @@ O login vai no cabeçalho de cada requisição, e não em cookie. Por quê: o na
 O processo roda como usuário comum dentro do contêiner. Valores são tratados em centavos inteiros ou `Decimal`. Por quê: uma falha na aplicação não vira controle do contêiner, e R$ 0,10 + R$ 0,20 dá sempre R$ 0,30.
 
 **13. LGPD desde o começo.**
-Coleta só o necessário e mostra o mínimo para outras pessoas. O app será publicado por uma empresa, que será a controladora dos dados, e não por pessoa física.
+Coleta só o necessário e mostra o mínimo para outras pessoas. Uma empresa (a controladora dos dados) é quem publica o app.
 
 **14. Higiene do repositório.**
 Varredura com gitleaks no histórico, hook de pre-commit que bloqueia segredos e alertas do Dependabot nas dependências.
