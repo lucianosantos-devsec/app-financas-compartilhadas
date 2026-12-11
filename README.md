@@ -67,8 +67,8 @@ Senhas são guardadas só como hash bcrypt, com tamanho mínimo. Por quê: o bcr
 **5. Trocar a senha derruba as sessões antigas.**
 Cada token guarda a hora em que foi emitido. Se a senha mudou depois disso, o token é recusado. Por quê: a sessão no celular dura 30 dias (com biometria ao abrir). Quem troca a senha porque desconfia de algo precisa expulsar quem estiver logado.
 
-**6. Token guardado no cofre do sistema.**
-No celular, o token fica no armazenamento seguro do sistema (Keystore/Keychain). Por quê: outros apps e backups comuns não leem esse armazenamento.
+**6. Token guardado no cofre do sistema, no celular.**
+No celular, o token fica no armazenamento seguro do sistema (Keystore/Keychain). Por quê: outros apps e backups comuns não leem esse armazenamento. No navegador não existe um cofre equivalente, então a versão web guarda o token no `localStorage`. Isso torna a versão web dependente de não haver XSS (um script injetado poderia ler o token); a interface é feita em React, que escapa por padrão todo texto exibido.
 
 **7. Recuperação de senha que não entrega informação.**
 O código de 6 dígitos é gerado com fonte criptográfica e guardado só como HMAC. Vale 15 minutos, aceita poucas tentativas e tem intervalo mínimo entre envios. A resposta é a mesma exista ou não a conta, e a comparação leva o mesmo tempo para código certo ou errado. Por quê: impede descobrir quem usa o app pelo e-mail, chutar o código por força bruta e medir o tempo de resposta para adivinhá-lo.
@@ -83,13 +83,13 @@ O app não tem saldo nem recebe pagamentos. Por quê: sem custódia, não há di
 Toda rota exige login, e as rotas de grupo conferem se a pessoa é membro e qual é o papel dela antes de responder. Por quê: estar logado não dá direito de ver os dados dos outros.
 
 **11. Sessão protegida contra uso por outros sites.**
-A API só aceita chamadas das origens autorizadas e exige o token de login em cada requisição. Por quê: um site malicioso aberto no mesmo navegador não consegue agir em nome de quem está logado.
+O login vai no cabeçalho de cada requisição, e não em cookie. Por quê: o navegador não anexa esse token sozinho, então um site malicioso aberto no mesmo navegador não consegue agir em nome de quem está logado. O CORS ainda limita quais sites podem ler as respostas da API no navegador.
 
 **12. Contêiner sem root e dinheiro sem ponto flutuante.**
 O processo roda como usuário comum dentro do contêiner. Valores são tratados em centavos inteiros ou `Decimal`. Por quê: uma falha na aplicação não vira controle do contêiner, e R$ 0,10 + R$ 0,20 dá sempre R$ 0,30.
 
 **13. LGPD desde o começo.**
-Coleta só o necessário e mostra o mínimo para outras pessoas. Uma empresa (a controladora dos dados) é quem publica o app.
+Coleta só o necessário e mostra o mínimo para outras pessoas. O app será publicado por uma empresa, que será a controladora dos dados, e não por pessoa física.
 
 **14. Higiene do repositório.**
 Varredura com gitleaks no histórico, hook de pre-commit que bloqueia segredos e alertas do Dependabot nas dependências.
@@ -98,13 +98,15 @@ Varredura com gitleaks no histórico, hook de pre-commit que bloqueia segredos e
 
 Em desenvolvimento ativo. Versão beta no Android e no navegador. 101 testes automatizados passando.
 
+<!--
 ## Capturas de tela
 
 | Início | Contas | Cobranças |
 |---|---|---|
 | ![Início](docs/inicio.png) | ![Contas](docs/contas.png) | ![Cobranças](docs/cobrancas.png) |
 
-<!-- Salvar as imagens em docs/. Usar dados fictícios: nada de nome, valor ou dado bancário real. -->
+Seção escondida até as imagens existirem em docs/. Usar dados fictícios: nada de nome, valor ou dado bancário real.
+-->
 
 ## Autor
 
